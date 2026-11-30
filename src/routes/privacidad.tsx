@@ -109,21 +109,19 @@ function Privacidad() {
         </p>
         <ul>
           <li>
-            <strong>FormSubmit</strong> (formsubmit.co): recibe el formulario de contacto y me lo
-            reenvía.
-          </li>
-          <li>
-            <strong>Resend</strong> (resend.com): cuando aceptas las condiciones, envía desde mi web
-            tu copia por correo y mi justificante.
+            <strong>Resend</strong> (resend.com), con servidores en la Unión Europea: envía desde mi
+            web los correos del formulario de contacto, de la aceptación de condiciones y del
+            desistimiento.
           </li>
           <li>
             <strong>Google</strong> (Gmail): es el servicio de correo donde recibo y respondo los
             mensajes.
           </li>
           <li>
-            <strong>Cloudflare, Inc.</strong>: aloja y sirve la web, y envía los correos del acuerdo
-            a Resend. Como cualquier servidor, trata datos técnicos de la conexión, como la
-            dirección IP, para entregar la página y por seguridad.
+            <strong>Cloudflare, Inc.</strong>: aloja y sirve la web, envía los correos de los
+            formularios a Resend y reenvía a mi buzón los correos que llegan a {O.email}. Como
+            cualquier servidor, trata datos técnicos de la conexión, como la dirección IP, para
+            entregar la página y por seguridad.
           </li>
           <li>
             <strong>Vercel Inc.</strong>: guarda una copia de respaldo de la web. Si la visitas

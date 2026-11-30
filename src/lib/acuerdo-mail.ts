@@ -23,7 +23,7 @@ import { LEGAL_OWNER } from "./legal";
  * Environment (Cloudflare → Workers → lucas-dom-nguez-studio → Settings → Variables and Secrets):
  * - RESEND_API_KEY  secret, required in production; without it, local dev runs a dry run.
  * - ACUERDO_FROM    optional sender, default "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>".
- * - ACUERDO_NOTIFY  optional inbox for the proof record, default LEGAL_OWNER.email.
+ * - ACUERDO_NOTIFY  optional inbox for the proof record, default LEGAL_OWNER.inbox.
  */
 
 export type AcuerdoEnv = {
@@ -69,13 +69,13 @@ export type AcuerdoResult =
   | { ok: true; when: string; dryRun?: boolean }
   | { ok: false; reason: "config" | "send" | "invalid" };
 
-const esc = (value: string) =>
+export const esc = (value: string) =>
   value.replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   );
 
-function rows(items: [string, string][]) {
+export function rows(items: [string, string][]) {
   return items
     .map(
       ([k, v]) => `<tr>
@@ -86,7 +86,7 @@ function rows(items: [string, string][]) {
     .join("");
 }
 
-function layout(title: string, intro: string, body: string) {
+export function layout(title: string, intro: string, body: string) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#f7f5f2">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f2"><tr><td align="center" style="padding:32px 16px">
@@ -230,7 +230,7 @@ function proofEmail(
   return { html, text };
 }
 
-async function resend(key: string, body: Record<string, unknown>) {
+export async function resend(key: string, body: Record<string, unknown>) {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -270,7 +270,7 @@ export async function handleAcuerdo(input: unknown, ctx: AcuerdoContext): Promis
 
   const key = ctx.env.RESEND_API_KEY;
   const from = ctx.env.ACUERDO_FROM || "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>";
-  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.email;
+  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.inbox;
   const deadline = withdrawalDeadline(now);
   const who = whoLabel(data);
   const client = clientEmail(data, when, deadline);

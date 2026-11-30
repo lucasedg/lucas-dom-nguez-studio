@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type FormEvent,
   type ReactNode,
 } from "react";
 
@@ -68,7 +69,7 @@ const structuredData = {
   description: SITE_DESCRIPTION,
   url: SITE_URL,
   image: SHARE_IMAGE,
-  email: "lucase.dominguezguridi@gmail.com",
+  email: "lucas@lucasdominguezstudio.es",
   telephone: "+34622688942",
   founder: { "@type": "Person", name: "Lucas Domínguez", jobTitle: "Diseñador gráfico" },
   address: {
@@ -1173,6 +1174,8 @@ function ProjectQualifier() {
   const [goal, setGoal] = useState("");
   const [business, setBusiness] = useState("");
   const [brief, setBrief] = useState("");
+  const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sentName, setSentName] = useState("");
   useEffect(() => {
     const plan = new URLSearchParams(window.location.search).get("plan");
     if (plan && creativePlans.some((item) => item.name === plan)) {
@@ -1189,7 +1192,41 @@ function ProjectQualifier() {
   ]
     .filter(Boolean)
     .join("\n");
-  const mailHref = `mailto:lucase.dominguezguridi@gmail.com?subject=${encodeURIComponent("Hablemos de mi proyecto")}&body=${encodeURIComponent(details || "Hola Lucas, me gustaría hablar de un proyecto.")}`;
+  const mailHref = `mailto:lucas@lucasdominguezstudio.es?subject=${encodeURIComponent("Hablemos de mi proyecto")}&body=${encodeURIComponent(details || "Hola Lucas, me gustaría hablar de un proyecto.")}`;
+  /* The message goes to Lucas through Resend (/api/contacto, src/lib/contacto-mail.ts). */
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const get = (key: string) => String(form.get(key) ?? "").trim();
+    setSendState("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          nombre: get("name"),
+          email: get("email"),
+          mensaje: get("message"),
+          objetivo: goal,
+          negocio: get("Negocio"),
+          privacidad: form.get("Privacidad") === "Aceptada",
+          pagina: window.location.href.slice(0, 500),
+          website: get("website"),
+        }),
+        signal: controller.signal,
+      });
+      const result = (await response.json().catch(() => ({ ok: false }))) as { ok?: boolean };
+      if (!response.ok || !result.ok) throw new Error("send");
+      setSentName(get("name").split(" ")[0] ?? "");
+      setSendState("sent");
+    } catch {
+      setSendState("error");
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
   const goals = [
     "Crear una marca",
     "Renovar mi identidad",
@@ -1256,102 +1293,125 @@ function ProjectQualifier() {
               </div>
             </div>
 
-            <form
-              className="qualifier-form contact-card"
-              action="https://formsubmit.co/lucase.dominguezguridi@gmail.com"
-              method="POST"
-            >
-              <p className="contact-step">
-                <span>2</span> O déjame un mensaje
-              </p>
-              <input
-                type="hidden"
-                name="_subject"
-                value="Nuevo proyecto · Lucas Domínguez Studio"
-              />
-              <input type="hidden" name="Objetivo" value={goal} />
-              <label className="qualifier-field">
-                <span>Nombre</span>
+            {sendState === "sent" ? (
+              <div className="qualifier-form contact-card contact-sent" role="status">
+                <p className="contact-step">
+                  <span>2</span> Mensaje enviado
+                </p>
+                <p className="contact-sent-title">Gracias{sentName ? `, ${sentName}` : ""}.</p>
+                <p>Ya tengo tu mensaje. Te respondo a tu correo lo antes posible.</p>
+              </div>
+            ) : (
+              <form className="qualifier-form contact-card" onSubmit={sendMessage}>
+                <p className="contact-step">
+                  <span>2</span> O déjame un mensaje
+                </p>
                 <input
-                  name="name"
-                  autoComplete="name"
-                  required
-                  maxLength={120}
-                  placeholder="Tu nombre"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="contact-honey"
                 />
-              </label>
-              <label className="qualifier-field">
-                <span>Correo</span>
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  maxLength={254}
-                  placeholder="tu@correo.com"
-                />
-              </label>
-              <label className="qualifier-field">
-                <span>Tu idea</span>
-                <textarea
-                  name="message"
-                  required
-                  maxLength={5000}
-                  value={brief}
-                  onChange={(event) => setBrief(event.target.value)}
-                  placeholder="Qué necesitas para tu marca"
-                  rows={4}
-                />
-              </label>
-              <SmoothDetails className="contact-optional" summary="Añadir más detalles (opcional)">
-                <fieldset>
-                  <legend>¿Qué quieres conseguir?</legend>
-                  <div className="qualifier-options">
-                    {goals.map((option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        onClick={() => setGoal(option)}
-                        className={goal === option ? "is-selected" : ""}
-                        aria-pressed={goal === option}
-                      >
-                        {option}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
                 <label className="qualifier-field">
-                  <span>Tipo de negocio</span>
+                  <span>Nombre</span>
                   <input
-                    name="Negocio"
-                    maxLength={200}
-                    value={business}
-                    onChange={(event) => setBusiness(event.target.value)}
-                    placeholder="Hotel, moda, startup…"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    maxLength={120}
+                    placeholder="Tu nombre"
                   />
                 </label>
-              </SmoothDetails>
-              <p className="contact-privacy-note">
-                Responsable: Lucas Emanuel Domínguez Guridi. Uso tus datos solo para responderte y,
-                si me lo pides, preparar tu presupuesto. Puedes acceder a ellos, corregirlos o
-                borrarlos escribiéndome. Más información en la política de privacidad.
-              </p>
-              <label className="contact-consent">
-                <input type="checkbox" name="Privacidad" value="Aceptada" required />
-                <span>
-                  Acepto la{" "}
-                  <a href="/privacidad" target="_blank">
-                    política de privacidad
-                  </a>
-                </span>
-              </label>
-              <button type="submit" className="qualifier-submit">
-                Enviar mensaje <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <p className="contact-mail">
-                ¿Prefieres el correo? <a href={mailHref}>lucase.dominguezguridi@gmail.com</a>
-              </p>
-            </form>
+                <label className="qualifier-field">
+                  <span>Correo</span>
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
+                    placeholder="tu@correo.com"
+                  />
+                </label>
+                <label className="qualifier-field">
+                  <span>Tu idea</span>
+                  <textarea
+                    name="message"
+                    required
+                    maxLength={5000}
+                    value={brief}
+                    onChange={(event) => setBrief(event.target.value)}
+                    placeholder="Qué necesitas para tu marca"
+                    rows={4}
+                  />
+                </label>
+                <SmoothDetails
+                  className="contact-optional"
+                  summary="Añadir más detalles (opcional)"
+                >
+                  <fieldset>
+                    <legend>¿Qué quieres conseguir?</legend>
+                    <div className="qualifier-options">
+                      {goals.map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setGoal(option)}
+                          className={goal === option ? "is-selected" : ""}
+                          aria-pressed={goal === option}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <label className="qualifier-field">
+                    <span>Tipo de negocio</span>
+                    <input
+                      name="Negocio"
+                      maxLength={200}
+                      value={business}
+                      onChange={(event) => setBusiness(event.target.value)}
+                      placeholder="Hotel, moda, startup…"
+                    />
+                  </label>
+                </SmoothDetails>
+                <p className="contact-privacy-note">
+                  Responsable: Lucas Emanuel Domínguez Guridi. Uso tus datos solo para responderte
+                  y, si me lo pides, preparar tu presupuesto. Puedes acceder a ellos, corregirlos o
+                  borrarlos escribiéndome. Más información en la política de privacidad.
+                </p>
+                <label className="contact-consent">
+                  <input type="checkbox" name="Privacidad" value="Aceptada" required />
+                  <span>
+                    Acepto la{" "}
+                    <a href="/privacidad" target="_blank">
+                      política de privacidad
+                    </a>
+                  </span>
+                </label>
+                {sendState === "error" ? (
+                  <p className="contact-error" role="alert">
+                    No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp o a{" "}
+                    <a href={mailHref}>lucas@lucasdominguezstudio.es</a>.
+                  </p>
+                ) : null}
+                <button
+                  type="submit"
+                  className="qualifier-submit"
+                  disabled={sendState === "sending"}
+                  aria-busy={sendState === "sending"}
+                >
+                  {sendState === "sending" ? "Enviando…" : "Enviar mensaje"}{" "}
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <p className="contact-mail">
+                  ¿Prefieres el correo? <a href={mailHref}>lucas@lucasdominguezstudio.es</a>
+                </p>
+              </form>
+            )}
           </div>
         </Reveal>
       </div>

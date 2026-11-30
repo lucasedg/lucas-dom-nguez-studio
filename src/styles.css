@@ -4709,6 +4709,18 @@ html:not(.ld-intro-go):not(.ld-ready) .hero-disciplines {
 }
 .contact-consent input { width: 1.15rem; height: 1.15rem; accent-color: var(--studio-copper); }
 .contact-consent a { text-decoration: underline; text-underline-offset: 3px; }
+/* Contact form sent through Resend: spam trap, error and thank-you states. */
+.contact-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-error { font-size: 0.82rem; line-height: 1.5; color: #ffb4a0; }
+.contact-error a { color: var(--studio-ivory); text-decoration: underline; text-underline-offset: 3px; }
+.contact-sent { display: grid; align-content: start; gap: 1rem; color: rgb(247 245 242 / 82%); }
+.contact-sent-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--studio-ivory);
+}
 /* First layer of the privacy information (LOPDGDD art. 11), right before the consent box. */
 .contact-privacy-note {
   font-size: 0.74rem;

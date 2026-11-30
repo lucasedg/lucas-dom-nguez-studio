@@ -16,6 +16,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DesistirRouteImport } from './routes/desistir'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ApiAcuerdoRouteImport } from './routes/api/acuerdo'
+import { Route as ApiContactoRouteImport } from './routes/api/contacto'
 import { Route as ApiDesistimientoRouteImport } from './routes/api/desistimiento'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const ApiAcuerdoRoute = ApiAcuerdoRouteImport.update({
   path: '/api/acuerdo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactoRoute = ApiContactoRouteImport.update({
+  id: '/api/contacto',
+  path: '/api/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDesistimientoRoute = ApiDesistimientoRouteImport.update({
   id: '/api/desistimiento',
   path: '/api/desistimiento',
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/desistir': typeof DesistirRoute
   '/privacidad': typeof PrivacidadRoute
   '/api/acuerdo': typeof ApiAcuerdoRoute
+  '/api/contacto': typeof ApiContactoRoute
   '/api/desistimiento': typeof ApiDesistimientoRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/desistir': typeof DesistirRoute
   '/privacidad': typeof PrivacidadRoute
   '/api/acuerdo': typeof ApiAcuerdoRoute
+  '/api/contacto': typeof ApiContactoRoute
   '/api/desistimiento': typeof ApiDesistimientoRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/desistir': typeof DesistirRoute
   '/privacidad': typeof PrivacidadRoute
   '/api/acuerdo': typeof ApiAcuerdoRoute
+  '/api/contacto': typeof ApiContactoRoute
   '/api/desistimiento': typeof ApiDesistimientoRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/desistir'
     | '/privacidad'
     | '/api/acuerdo'
+    | '/api/contacto'
     | '/api/desistimiento'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/desistir'
     | '/privacidad'
     | '/api/acuerdo'
+    | '/api/contacto'
     | '/api/desistimiento'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/desistir'
     | '/privacidad'
     | '/api/acuerdo'
+    | '/api/contacto'
     | '/api/desistimiento'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   DesistirRoute: typeof DesistirRoute
   PrivacidadRoute: typeof PrivacidadRoute
   ApiAcuerdoRoute: typeof ApiAcuerdoRoute
+  ApiContactoRoute: typeof ApiContactoRoute
   ApiDesistimientoRoute: typeof ApiDesistimientoRoute
 }
 
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAcuerdoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contacto': {
+      id: '/api/contacto'
+      path: '/api/contacto'
+      fullPath: '/api/contacto'
+      preLoaderRoute: typeof ApiContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/desistimiento': {
       id: '/api/desistimiento'
       path: '/api/desistimiento'
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesistirRoute: DesistirRoute,
   PrivacidadRoute: PrivacidadRoute,
   ApiAcuerdoRoute: ApiAcuerdoRoute,
+  ApiContactoRoute: ApiContactoRoute,
   ApiDesistimientoRoute: ApiDesistimientoRoute,
 }
 export const routeTree = rootRouteImport
