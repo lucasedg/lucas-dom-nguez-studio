@@ -50,9 +50,9 @@ function Cookies() {
 
       <LegalSection title="Servicios externos enlazados">
         <p>
-          Si pulsas los enlaces a WhatsApp o Instagram, o envías el formulario de contacto, pasarás
-          a servicios de terceros (Meta o FormSubmit) que pueden usar sus propias cookies. Puedes
-          consultar sus políticas en sus respectivas webs.
+          Si pulsas los enlaces a WhatsApp o Instagram, pasarás a servicios de Meta, que pueden usar
+          sus propias cookies. Puedes consultar su política en su web. El formulario de contacto se
+          envía desde esta misma web y no instala cookies.
         </p>
       </LegalSection>
 

@@ -69,13 +69,13 @@ export type AcuerdoResult =
   | { ok: true; when: string; dryRun?: boolean }
   | { ok: false; reason: "config" | "send" | "invalid" };
 
-const esc = (value: string) =>
+export const esc = (value: string) =>
   value.replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   );
 
-function rows(items: [string, string][]) {
+export function rows(items: [string, string][]) {
   return items
     .map(
       ([k, v]) => `<tr>
@@ -86,7 +86,7 @@ function rows(items: [string, string][]) {
     .join("");
 }
 
-function layout(title: string, intro: string, body: string) {
+export function layout(title: string, intro: string, body: string) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:#f7f5f2">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f2"><tr><td align="center" style="padding:32px 16px">
@@ -230,7 +230,7 @@ function proofEmail(
   return { html, text };
 }
 
-async function resend(key: string, body: Record<string, unknown>) {
+export async function resend(key: string, body: Record<string, unknown>) {
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
