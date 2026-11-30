@@ -152,7 +152,7 @@ export async function handleDesistir(
 
   const key = ctx.env.RESEND_API_KEY;
   const from = ctx.env.ACUERDO_FROM || "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>";
-  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.email;
+  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.inbox;
   const receipt = receiptEmail(data, when);
   const notice = noticeEmail(data, when, now.toISOString(), ctx.ip, ctx.agent.slice(0, 300));
 

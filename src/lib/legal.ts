@@ -3,7 +3,10 @@ export const LEGAL_OWNER = {
   brand: "Lucas Domínguez Studio",
   taxId: "Z1324973V",
   location: "Arroyo de la Miel, Benalmádena (Málaga), España",
-  email: "lucase.dominguezguridi@gmail.com",
+  /** Public address of the studio (Cloudflare Email Routing forwards it to `inbox`). */
+  email: "lucas@lucasdominguezstudio.es",
+  /** Lucas's own mailbox: notifications from the forms go straight here. */
+  inbox: "lucase.dominguezguridi@gmail.com",
   phone: "+34 622 688 942",
   site: "https://lucasdominguezstudio.es",
 };

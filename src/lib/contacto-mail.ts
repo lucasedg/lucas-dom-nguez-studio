@@ -38,7 +38,7 @@ export async function handleContacto(
 
   const key = ctx.env.RESEND_API_KEY;
   const from = ctx.env.ACUERDO_FROM || "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>";
-  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.email;
+  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.inbox;
   const subject = `Nuevo proyecto · ${d.nombre}${d.negocio ? ` · ${d.negocio}` : ""}`;
 
   if (!key) {

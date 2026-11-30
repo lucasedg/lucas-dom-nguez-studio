@@ -23,7 +23,7 @@ import { LEGAL_OWNER } from "./legal";
  * Environment (Cloudflare → Workers → lucas-dom-nguez-studio → Settings → Variables and Secrets):
  * - RESEND_API_KEY  secret, required in production; without it, local dev runs a dry run.
  * - ACUERDO_FROM    optional sender, default "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>".
- * - ACUERDO_NOTIFY  optional inbox for the proof record, default LEGAL_OWNER.email.
+ * - ACUERDO_NOTIFY  optional inbox for the proof record, default LEGAL_OWNER.inbox.
  */
 
 export type AcuerdoEnv = {
@@ -270,7 +270,7 @@ export async function handleAcuerdo(input: unknown, ctx: AcuerdoContext): Promis
 
   const key = ctx.env.RESEND_API_KEY;
   const from = ctx.env.ACUERDO_FROM || "Lucas Domínguez Studio <estudio@lucasdominguezstudio.es>";
-  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.email;
+  const notify = ctx.env.ACUERDO_NOTIFY || LEGAL_OWNER.inbox;
   const deadline = withdrawalDeadline(now);
   const who = whoLabel(data);
   const client = clientEmail(data, when, deadline);

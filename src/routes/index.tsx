@@ -69,7 +69,7 @@ const structuredData = {
   description: SITE_DESCRIPTION,
   url: SITE_URL,
   image: SHARE_IMAGE,
-  email: "lucase.dominguezguridi@gmail.com",
+  email: "lucas@lucasdominguezstudio.es",
   telephone: "+34622688942",
   founder: { "@type": "Person", name: "Lucas Domínguez", jobTitle: "Diseñador gráfico" },
   address: {
@@ -1192,7 +1192,7 @@ function ProjectQualifier() {
   ]
     .filter(Boolean)
     .join("\n");
-  const mailHref = `mailto:lucase.dominguezguridi@gmail.com?subject=${encodeURIComponent("Hablemos de mi proyecto")}&body=${encodeURIComponent(details || "Hola Lucas, me gustaría hablar de un proyecto.")}`;
+  const mailHref = `mailto:lucas@lucasdominguezstudio.es?subject=${encodeURIComponent("Hablemos de mi proyecto")}&body=${encodeURIComponent(details || "Hola Lucas, me gustaría hablar de un proyecto.")}`;
   /* The message goes to Lucas through Resend (/api/contacto, src/lib/contacto-mail.ts). */
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -1395,7 +1395,7 @@ function ProjectQualifier() {
                 {sendState === "error" ? (
                   <p className="contact-error" role="alert">
                     No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp o a{" "}
-                    <a href={mailHref}>lucase.dominguezguridi@gmail.com</a>.
+                    <a href={mailHref}>lucas@lucasdominguezstudio.es</a>.
                   </p>
                 ) : null}
                 <button
@@ -1408,7 +1408,7 @@ function ProjectQualifier() {
                   <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                 </button>
                 <p className="contact-mail">
-                  ¿Prefieres el correo? <a href={mailHref}>lucase.dominguezguridi@gmail.com</a>
+                  ¿Prefieres el correo? <a href={mailHref}>lucas@lucasdominguezstudio.es</a>
                 </p>
               </form>
             )}
