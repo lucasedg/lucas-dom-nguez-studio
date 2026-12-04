@@ -38,7 +38,7 @@ export const Route = createFileRoute("/acuerdo")({
   }),
   head: () => ({
     meta: [
-      { title: "Condiciones de trabajo · Lucas Domínguez Studio" },
+      { title: "Condiciones de trabajo · Lucas Dominguez Studio" },
       {
         name: "description",
         content:
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/acuerdo")({
       { name: "robots", content: "noindex, nofollow, noarchive" },
       { name: "googlebot", content: "noindex, nofollow, noarchive" },
       { name: "theme-color", content: "#F8F5EF" },
-      { property: "og:title", content: "Condiciones de trabajo · Lucas Domínguez Studio" },
+      { property: "og:title", content: "Condiciones de trabajo · Lucas Dominguez Studio" },
       { property: "og:description", content: "Léelas, acéptalas y recibe una copia en tu correo." },
       { property: "og:image", content: `${ACUERDO_SITE}/og-image.jpg` },
     ],
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/acuerdo")({
 
 const STEPS = [
   { title: "Lee", sub: "Las condiciones" },
-  { title: "Tus datos", sub: "Para la factura y tu copia" },
+  { title: "Tus datos", sub: "Para el contrato y tu copia" },
   { title: "Firma", sub: "Revisa, firma y acepta" },
 ] as const;
 
@@ -109,7 +109,7 @@ const FIELDS: {
     label: "Domicilio fiscal",
     wide: true,
     autoComplete: "street-address",
-    hint: "Opcional · para la factura",
+    hint: "Opcional",
   },
   {
     name: "presupuesto",
@@ -335,7 +335,7 @@ function Acuerdo() {
   return (
     <div className="ac-page">
       <header className="ac-top">
-        <a href="/" className="ac-brand" aria-label="Lucas Domínguez Studio, ir a la web">
+        <a href="/" className="ac-brand" aria-label="Lucas Dominguez Studio, ir a la web">
           <BrandLogo />
         </a>
         <p className="ac-top-step" aria-live="polite">
@@ -676,7 +676,7 @@ function StepData({
   return (
     <section aria-labelledby="ac-step2">
       <StepHead n={2} id="ac-step2" title="Tus datos">
-        Los uso solo para este encargo y para la factura. Los marcados con * son necesarios.
+        Los uso solo para este encargo. Los marcados con * son necesarios.
       </StepHead>
       <fieldset className="ac-tipo" data-missing={tipoMissing}>
         <legend className="ac-label">Contratas como *</legend>
@@ -877,7 +877,7 @@ function StepSign({
               Desistir del contrato
             </a>
             , escribiéndome o con el formulario modelo que te llega con tu copia. Te devuelvo lo
-            pagado en un máximo de 14 días. El precio final incluye el IVA.
+            pagado en un máximo de 14 días. El precio del presupuesto es el precio final.
           </p>
           <p>No empezaré el trabajo hasta que pase ese plazo, salvo que me lo pidas aquí.</p>
           {box(
@@ -1008,7 +1008,7 @@ function Done({ status }: { status: Extract<Status, { kind: "sent" }> }) {
 function PrintVersion() {
   return (
     <div className="ac-print" aria-hidden="true">
-      <p className="ac-print-brand">Lucas Domínguez Studio</p>
+      <p className="ac-print-brand">Lucas Dominguez Studio</p>
       <h1>Condiciones generales de contratación</h1>
       <p className="ac-print-meta">
         Versión {TERMS_VERSION} · {TERMS_DATE} · Se aplican junto con el presupuesto aceptado.
