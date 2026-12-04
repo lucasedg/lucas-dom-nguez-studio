@@ -6,9 +6,9 @@ import { LEGAL_OWNER } from "./legal";
  * public/documentos whenever the wording below changes, so every acceptance points to the
  * exact text the client read.
  */
-export const TERMS_VERSION = "1.1";
-export const TERMS_DATE = "20 de noviembre de 2026";
-export const TERMS_PDF = "/documentos/condiciones-generales-v1-1.pdf";
+export const TERMS_VERSION = "1.2";
+export const TERMS_DATE = "4 de diciembre de 2026";
+export const TERMS_PDF = "/documentos/condiciones-generales-v1-2.pdf";
 export const ACUERDO_PATH = "/acuerdo";
 /** Public page with the withdrawal function (Directive (EU) 2023/2673, art. 11a). */
 export const DESISTIR_PATH = "/desistir";
@@ -28,7 +28,18 @@ export const TERMS: TermsSection[] = [
     short: "Quién trabaja contigo y para qué sirve este documento.",
     body: [
       `Soy ${LEGAL_OWNER.name}, diseñador de imagen de marca, y trabajo como ${LEGAL_OWNER.brand} desde ${LEGAL_OWNER.location}. NIE ${LEGAL_OWNER.taxId}. Contacto: ${LEGAL_OWNER.email} · ${LEGAL_OWNER.phone}.`,
-      "Estas condiciones explican cómo trabajamos juntos: cómo se contrata, cómo se paga, qué recibes y qué pasa si algo cambia. Se aplican a todos mis servicios de diseño (marca, piezas gráficas, contenido, web y asesoría) junto con el presupuesto que hayas aceptado.",
+      "Estas condiciones explican cómo trabajamos juntos: cómo se contrata, cómo se paga, qué recibes y qué pasa si algo cambia. Se aplican a todos mis servicios junto con el presupuesto que hayas aceptado.",
+      [
+        {
+          lead: "Proyecto.",
+          text: "Un trabajo con principio y fin: una marca, una web o un conjunto de piezas.",
+        },
+        {
+          lead: "Servicio mensual.",
+          text: "Un trabajo que se repite cada mes, como la gestión de redes. El presupuesto indica qué incluye cada mes.",
+        },
+      ],
+      "Donde un apartado distingue entre los dos, se aplica lo que corresponde a tu encargo.",
     ],
   },
   {
@@ -59,24 +70,24 @@ export const TERMS: TermsSection[] = [
   {
     id: "pagos",
     title: "Precio y pagos",
-    short: "Proyecto: 50 % al empezar y 50 % a la entrega. Mensual: del 1 al 5, sin permanencia.",
+    short: "Mensual: por adelantado, del 1 al 5, sin permanencia. Proyecto: 50 % y 50 %.",
     body: [
       [
         {
           lead: "Precio.",
-          text: "El que figura en el presupuesto aceptado, con los impuestos que correspondan.",
-        },
-        {
-          lead: "Proyectos.",
-          text: "Se pagan en dos partes, 50 % al empezar y 50 % a la entrega, salvo que el presupuesto diga otra cosa. El trabajo empieza al recibir el primer pago.",
+          text: "El que figura en el presupuesto aceptado. Es el precio final: no se suma nada que no esté escrito ahí.",
         },
         {
           lead: "Servicio mensual.",
           text: "Se paga por adelantado, del 1 al 5 de cada mes. No tiene permanencia.",
         },
         {
+          lead: "Proyecto.",
+          text: "Se paga en dos partes, 50 % al empezar y 50 % a la entrega, salvo que el presupuesto diga otra cosa. El trabajo empieza al recibir el primer pago.",
+        },
+        {
           lead: "Forma de pago.",
-          text: "Transferencia bancaria o efectivo. Todo pago en efectivo se entrega con recibo firmado.",
+          text: "La que indique el presupuesto: efectivo o transferencia bancaria. Todo pago en efectivo se entrega con recibo firmado.",
         },
         {
           lead: "Retrasos.",
@@ -92,17 +103,27 @@ export const TERMS: TermsSection[] = [
   {
     id: "plazos",
     title: "Plazos",
-    short: "El plazo empieza con el primer pago y avanza al ritmo de tus respuestas.",
+    short: "Las fechas avanzan al ritmo de tus respuestas.",
     body: [
-      "El plazo de cada encargo es el del presupuesto y empieza con el primer pago. Depende de que me llegue a tiempo el material, los accesos y tus aprobaciones: si una respuesta se retrasa, el plazo se amplía el mismo tiempo.",
+      [
+        {
+          lead: "Servicio mensual.",
+          text: "Antes de cada mes te presento el calendario de publicaciones y lo apruebas en el plazo que indique el presupuesto. Las fechas de grabación se acuerdan con antelación.",
+        },
+        {
+          lead: "Proyecto.",
+          text: "El plazo es el del presupuesto y empieza con el primer pago.",
+        },
+      ],
+      "En los dos casos, las fechas dependen de que me lleguen a tiempo el material, los accesos y tus aprobaciones: si una respuesta se retrasa, la fecha se mueve el mismo tiempo.",
     ],
   },
   {
     id: "cambios",
     title: "Cambios y aprobaciones",
-    short: "Cada pieza incluye dos rondas de cambios.",
+    short: "Las rondas de cambios son las del presupuesto.",
     body: [
-      "Cada pieza incluye dos rondas de cambios. Los cambios adicionales, o los que modifiquen algo ya aprobado, se presupuestan aparte. Una pieza queda aprobada cuando me lo dices por escrito (correo o WhatsApp) o cuando la publicas o la usas.",
+      "Cada pieza incluye las rondas de cambios que indique el presupuesto; si no dice nada, son dos. Los cambios adicionales, o los que modifiquen algo ya aprobado, se presupuestan aparte. Una pieza queda aprobada cuando me lo dices por escrito (correo o WhatsApp) o cuando se publica.",
     ],
   },
   {
@@ -126,20 +147,20 @@ export const TERMS: TermsSection[] = [
   {
     id: "entrega",
     title: "Entrega y propiedad intelectual",
-    short: "Pagado el total, los diseños finales son tuyos.",
+    short: "Lo que pagas es tuyo: el proyecto al pagarlo entero, el mensual mes a mes.",
     body: [
       [
         {
           lead: "Qué recibes.",
-          text: "Lo indicado en el presupuesto: por ejemplo, presentación final, manual de marca y archivos finales en los formatos de uso. Se entregan por enlace de descarga.",
+          text: "Lo indicado en el presupuesto. En un servicio mensual, las piezas publicadas cada mes. En un proyecto, por ejemplo, presentación final, manual de marca y archivos finales, por enlace de descarga.",
         },
         {
           lead: "Cuándo.",
-          text: "Puedes ver los diseños durante el trabajo para aprobarlos. Los archivos finales y editables se entregan cuando el encargo está pagado del todo.",
+          text: "Ves los diseños durante el trabajo para aprobarlos. En un servicio mensual, el contenido de cada mes es tuyo cuando ese mes está pagado. En un proyecto, los archivos finales se entregan cuando está pagado del todo.",
         },
         {
           lead: "Tus derechos.",
-          text: "Una vez pagado el total, te cedo en exclusiva los derechos de explotación de los diseños finales aprobados (reproducción, distribución, comunicación pública y transformación), en cualquier soporte y formato, para todo el mundo y por el máximo plazo que permite la ley.",
+          text: "Una vez pagado, te cedo en exclusiva los derechos de explotación de los diseños finales aprobados (reproducción, distribución, comunicación pública y transformación), en cualquier soporte y formato, para todo el mundo y por el máximo plazo que permite la ley.",
         },
         {
           lead: "Lo que no se cede.",
@@ -155,7 +176,7 @@ export const TERMS: TermsSection[] = [
         },
         {
           lead: "Copias.",
-          text: "Guardo una copia de tus archivos 12 meses después de la entrega para poder reenviártelos. Te recomiendo guardar la tuya.",
+          text: "Guardo una copia de tus archivos 12 meses después de entregarlos para poder reenviártelos. Te recomiendo guardar la tuya.",
         },
       ],
     ],
@@ -180,16 +201,16 @@ export const TERMS: TermsSection[] = [
   {
     id: "baja",
     title: "Duración, baja y cancelación",
-    short: "El mensual se da de baja avisando 15 días antes.",
+    short: "El mensual se da de baja avisando 15 días antes del siguiente pago.",
     body: [
       [
         {
-          lead: "Proyectos.",
-          text: "Si cancelas una vez empezado, el primer pago no se devuelve y se paga el trabajo hecho hasta ese día. Si cancelo yo sin causa, te devuelvo lo cobrado por la parte no hecha.",
+          lead: "Servicio mensual.",
+          text: "No tiene permanencia. Cualquiera de los dos puede darlo de baja avisando por escrito 15 días antes del siguiente pago. El mes ya pagado se completa. Las piezas no usadas en un mes no pasan al siguiente ni se devuelven.",
         },
         {
-          lead: "Servicio mensual.",
-          text: "Cualquiera de los dos puede darlo de baja avisando 15 días antes del siguiente pago. Las piezas no usadas en un mes no pasan al siguiente ni se devuelven.",
+          lead: "Proyecto.",
+          text: "Si cancelas una vez empezado, el primer pago no se devuelve y se paga el trabajo hecho hasta ese día. Si cancelo yo sin causa, te devuelvo lo cobrado por la parte no hecha.",
         },
       ],
     ],
@@ -206,7 +227,7 @@ export const TERMS: TermsSection[] = [
   {
     id: "consumidores",
     title: "Si contratas como particular",
-    short: "Tienes 14 días para desistir sin dar motivos, y el precio incluye el IVA.",
+    short: "Tienes 14 días para desistir sin dar motivos.",
     body: [
       "Trabajo con negocios, profesionales y particulares. Si contratas como particular (consumidor), además de lo anterior se aplica lo siguiente, y prevalece sobre cualquier otro apartado de estas condiciones:",
       [
@@ -228,7 +249,7 @@ export const TERMS: TermsSection[] = [
         },
         {
           lead: "Precio.",
-          text: "El precio final que pagas incluye el IVA.",
+          text: "El precio del presupuesto es el precio final: no se suma nada más.",
         },
       ],
     ],
@@ -252,11 +273,11 @@ export const ACUERDO_PRIVACY: TermsItem[] = [
   },
   {
     lead: "Para qué.",
-    text: "Registrar que aceptas estas condiciones, enviarte una copia a tu correo, gestionar el encargo y facturarlo.",
+    text: "Registrar que aceptas estas condiciones, enviarte una copia a tu correo y gestionar el encargo.",
   },
   {
     lead: "Base legal.",
-    text: "La ejecución del contrato y el cumplimiento de obligaciones fiscales. Las novedades del estudio, solo si marcas la casilla opcional.",
+    text: "La ejecución del contrato y las obligaciones legales que correspondan. Las novedades del estudio, solo si marcas la casilla opcional.",
   },
   {
     lead: "Quién interviene.",

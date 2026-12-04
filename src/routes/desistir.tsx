@@ -16,7 +16,7 @@ export const Route = createFileRoute("/desistir")({
   head: () =>
     legalHead(
       "Desistir del contrato",
-      "Si contrataste como particular, desiste aquí de tu contrato con Lucas Domínguez Studio.",
+      "Si contrataste como particular, desiste aquí de tu contrato con Lucas Dominguez Studio.",
       "/desistir",
     ),
   component: Desistir,
